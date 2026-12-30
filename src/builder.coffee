@@ -51,7 +51,7 @@ class exports.Builder
       else if Array.isArray obj
         # fix issue #119
         for own index, child of obj
-          for key, entry of child
+          for own key, entry of child
             element = render(element.ele(key), entry).up()
       else
         for own key, child of obj
@@ -59,7 +59,7 @@ class exports.Builder
           if key is attrkey
             if typeof child is "object"
               # Inserts tag attributes
-              for attr, value of child
+              for own attr, value of child
                 element = element.att(attr, value)
 
           # Case #2 Char data (CDATA, etc.)
